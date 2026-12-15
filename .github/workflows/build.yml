@@ -15,4 +15,3 @@ jobs:
       - run: npm run test:guard
       - run: npm run build
       - run: node test/bundle.test.cjs
-      - run: npm run test:vanity

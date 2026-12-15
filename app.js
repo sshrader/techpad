@@ -12,17 +12,9 @@
   function showTab(name){
     if(TABS.indexOf(name)<0)name='explore';
     TABS.forEach(function(t){$('tab-'+t).hidden=t!==name});
-    if(name==='create')vanityGo();
     [].slice.call(document.querySelectorAll('.nav a')).forEach(function(a){var on=a.dataset.tab===name;a.className=on?'on':'';if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   }
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tab]');if(a){e.preventDefault();showTab(a.dataset.tab);try{history.replaceState(null,'','#'+a.dataset.tab)}catch(x){}window.scrollTo(0,0)}});
-  /* ...tech address: grinds in background workers while you fill in the form (see src/vanity.js) */
-  function vanityOn(){var b=$('vanity');return !!(b&&b.checked)}
-  function vanityTick(){var L=window.TechPadLaunch,el=$('vstat');if(!L||!L.vanityStatus||!el)return;var s=L.vanityStatus();el.textContent=!vanityOn()?'':s.ready?'ready':s.running?'searching\u2026 '+Math.floor(s.seconds/60)+':'+('0'+Math.floor(s.seconds%60)).slice(-2):''}
-  function vanityGo(){var L=window.TechPadLaunch;if(!L||!L.startVanity)return;if(vanityOn())L.startVanity();else L.stopVanity();vanityTick()}
-  if($('vanity')){try{if(localStorage.getItem('techpad-vanity')==='off')$('vanity').checked=false}catch(e){}
-    $('vanity').addEventListener('change',function(){try{localStorage.setItem('techpad-vanity',vanityOn()?'on':'off')}catch(e){}vanityGo()});setInterval(vanityTick,1000)}
-
   /* hero: drifting network behind the headline, and a typing launch terminal */
   (function(){
     var cv=$('heronet'),still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +42,7 @@
       var SCRIPT=[['<span class="p">$</span> techpad launch --pump',0],
         ['',0],
         ['<span class="ok">✓</span> Compile  <span class="dim">name, ticker, image</span>',1],
-        ['<span class="ok">✓</span> Deploy   <span class="dim">metadata + a </span><span class="hl">…tech</span><span class="dim"> address</span>',1],
+        ['<span class="ok">✓</span> Deploy   <span class="dim">metadata + image hosted</span>',1],
         ['<span class="ok">✓</span> Verify   <span class="dim">dry run passed</span>',1],
         ['<span class="ok">✓</span> Launch   <span class="dim">1 wallet approval</span>',1],
         ['',0],
@@ -455,7 +447,7 @@
         s2('ok','image and metadata saved');
         batch.push({id:md.json.id,name:name,symbol:sym,uri:md.json.uri,buySol:+buyOf(c)});
       }
-      var results=await window.TechPadLaunch.launchBatch({venue:where,platform:st.pump,cluster:st.cluster,wallet:p,user:pubkey,programId:st.program,platformId:st.platformId,coins:batch,vanity:vanityOn()},step);
+      var results=await window.TechPadLaunch.launchBatch({venue:where,platform:st.pump,cluster:st.cluster,wallet:p,user:pubkey,programId:st.program,platformId:st.platformId,coins:batch},step);
       sent=results.some(function(r){return r.ok||r.unknown});
       results.forEach(function(r,i){$('results').appendChild(resultBox(r,token,tabs[i],sites[i]||(founderMain?'gmgn':''),step,where));tabs[i]=null});
       $('review').hidden=true;

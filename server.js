@@ -519,7 +519,6 @@ const META_DIR = path.join(DATA_DIR, 'meta');
 const IMG_DIR = path.join(DATA_DIR, 'images');
 fs.mkdirSync(META_DIR, { recursive: true }); fs.mkdirSync(IMG_DIR, { recursive: true });
 const LAUNCH_JS = path.join(__dirname, 'dist', 'launch.js');
-const VANITY_JS = path.join(__dirname, 'dist', 'vanity-worker.js');
 const CORS = { 'Access-Control-Allow-Origin': '*' };
 const IMG_MIME = { png: 'image/png' };
 const RPC_METHODS = new Set(['getLatestBlockhash', 'getBlockHeight', 'getAccountInfo', 'getMultipleAccounts', 'getBalance', 'getSlot',
