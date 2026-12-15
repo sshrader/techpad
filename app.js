@@ -22,6 +22,8 @@
   function vanityGo(){var L=window.TechPadLaunch;if(!L||!L.startVanity)return;if(vanityOn())L.startVanity();else L.stopVanity();vanityTick()}
   if($('vanity')){try{if(localStorage.getItem('techpad-vanity')==='off')$('vanity').checked=false}catch(e){}
     $('vanity').addEventListener('change',function(){try{localStorage.setItem('techpad-vanity',vanityOn()?'on':'off')}catch(e){}vanityGo()});setInterval(vanityTick,1000)}
+  /* cursor spotlight on tiles */
+  document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.how li,.facts li');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
   showTab((location.hash||'').slice(1));
 
   /* ---------- 1 to 3 coin forms ---------- */

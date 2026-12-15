@@ -347,3 +347,32 @@ a{color:var(--link)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#262b3f;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 input[type=checkbox]{accent-color:var(--accent)}
+
+
+/* ---------- Smoother tiles: gradient hairline borders, icons, cursor spotlight ---------- */
+.how,.facts{gap:16px}
+.how li,.facts li{position:relative;isolation:isolate;border:0;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012));backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -24px rgba(0,0,0,.8);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s;overflow:hidden}
+.how li:before,.facts li:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 40%,rgba(124,92,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;width:auto;height:auto;left:0;top:0;right:0;bottom:0;transition:opacity .25s}
+.how li:after,.facts li:after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(124,92,255,.22),transparent 65%);transition:opacity .3s;pointer-events:none}
+.how li:hover,.facts li:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 24px 50px -22px rgba(124,92,255,.55)}
+.how li:hover:after,.facts li:hover:after{opacity:1}
+.facts li{border-left:0}
+.how .ico,.facts .ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;margin-bottom:14px;background:linear-gradient(135deg,rgba(124,92,255,.28),rgba(34,211,238,.14));box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 20px -8px rgba(124,92,255,.7)}
+.ico svg{width:19px;height:19px;fill:none;stroke:var(--glaze);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.how .n{position:absolute;top:16px;right:18px;font:500 12px var(--mono);font-style:normal;color:rgba(255,255,255,.28);letter-spacing:.08em}
+.how b,.facts b{font-size:16px;letter-spacing:-.015em}
+.how span:not(.ico),.facts span:not(.ico){font-size:13.5px;line-height:1.5}
+.how li i{display:none}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* segmented filter */
+.filters{display:inline-flex;gap:2px;padding:4px;background:var(--glass);border:1px solid var(--edge);border-radius:12px}
+.f{border:0;border-radius:9px;background:transparent;padding:7px 14px;transition:background .2s,color .2s,box-shadow .2s}
+.f:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.f.on{background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(79,141,255,.25));color:#fff;box-shadow:0 0 0 1px rgba(155,131,255,.45) inset,0 6px 18px -8px rgba(124,92,255,.9)}
+.finder input[type=text]{border-radius:12px}
+
+/* ticker pills and slots get the same softness */
+.pill{border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--edge);transition:transform .2s,border-color .2s,box-shadow .2s}
+.pill:hover{transform:translateY(-2px);border-color:rgba(155,131,255,.6);box-shadow:0 14px 30px -16px rgba(124,92,255,.8)}
+.venue,.slot{transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
