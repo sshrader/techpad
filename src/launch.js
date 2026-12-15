@@ -11,6 +11,8 @@ import { checkLaunchTx, MAX_BATCH } from './guard.js';
 import { vaultPair, swapKeys, withUpgradedVaults } from './vaults.js';
 import { PUBLIC_DEVNET, signInTime, explorerTx, message, open, phase, sendAndPoll, signAndSend } from './common.js';
 import { launchPumpBatch } from './pump.js';
+import { pickMint } from './vanity.js';
+export { startVanity, stopVanity, vanityStatus, vanityAvailable } from './vanity.js';
 export { addPumpSplit, pumpCoinFees, payOutPumpFees, pumpCreatorFees, claimPumpCreatorFees } from './pump.js';
 
 const COST_PER_COIN = 0.03; // rough rent and network fees for one launch, in SOL
@@ -55,7 +57,7 @@ export async function launchBatch(opts, step) {
   const built = [];
   for (const coin of coins) {
     await phase(step, 'Build $' + coin.symbol, async (done) => {
-      const mint = Keypair.generate();
+      const mint = await pickMint(opts.vanity, step);
       const lamports = new BN(Math.round(coin.buySol * LAMPORTS_PER_SOL));
       const out = await raydium.launchpad.createLaunchpad({
         programId: program, platformId: platformKey, mintA: mint.publicKey, decimals: 6,

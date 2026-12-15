@@ -7,12 +7,14 @@
     "build": "node build.mjs",
     "start": "node server.js",
     "test": "node test/techpad.test.js",
-    "test:guard": "esbuild test/guard.test.mjs --bundle --platform=node --outfile=dist/guard.test.cjs --log-level=warning && node dist/guard.test.cjs"
+    "test:guard": "esbuild test/guard.test.mjs --bundle --platform=node --outfile=dist/guard.test.cjs --log-level=warning && node dist/guard.test.cjs",
+    "test:vanity": "node test/vanity.test.cjs"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "@noble/curves": "^1.9.7",
     "@pump-fun/pump-sdk": "4.3.1",
     "@raydium-io/raydium-sdk-v2": "0.2.87-alpha",
     "@solana/spl-token": "^0.4.8",

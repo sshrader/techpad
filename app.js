@@ -12,9 +12,16 @@
   function showTab(name){
     if(TABS.indexOf(name)<0)name='explore';
     TABS.forEach(function(t){$('tab-'+t).hidden=t!==name});
+    if(name==='create')vanityGo();
     [].slice.call(document.querySelectorAll('.nav a')).forEach(function(a){var on=a.dataset.tab===name;a.className=on?'on':'';if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   }
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tab]');if(a){e.preventDefault();showTab(a.dataset.tab);try{history.replaceState(null,'','#'+a.dataset.tab)}catch(x){}window.scrollTo(0,0)}});
+  /* TECH address: grinds in background workers while you fill in the form (see src/vanity.js) */
+  function vanityOn(){var b=$('vanity');return !!(b&&b.checked)}
+  function vanityTick(){var L=window.TechPadLaunch,el=$('vstat');if(!L||!L.vanityStatus||!el)return;var s=L.vanityStatus();el.textContent=!vanityOn()?'':s.ready?'ready':s.running?'searching\u2026':''}
+  function vanityGo(){var L=window.TechPadLaunch;if(!L||!L.startVanity)return;if(vanityOn())L.startVanity();else L.stopVanity();vanityTick()}
+  if($('vanity')){try{if(localStorage.getItem('techpad-vanity')==='off')$('vanity').checked=false}catch(e){}
+    $('vanity').addEventListener('change',function(){try{localStorage.setItem('techpad-vanity',vanityOn()?'on':'off')}catch(e){}vanityGo()});setInterval(vanityTick,1000)}
   showTab((location.hash||'').slice(1));
 
   /* ---------- 1 to 3 coin forms ---------- */
@@ -397,7 +404,7 @@
         s2('ok','image and metadata saved');
         batch.push({id:md.json.id,name:name,symbol:sym,uri:md.json.uri,buySol:+buyOf(c)});
       }
-      var results=await window.TechPadLaunch.launchBatch({venue:where,platform:st.pump,cluster:st.cluster,wallet:p,user:pubkey,programId:st.program,platformId:st.platformId,coins:batch},step);
+      var results=await window.TechPadLaunch.launchBatch({venue:where,platform:st.pump,cluster:st.cluster,wallet:p,user:pubkey,programId:st.program,platformId:st.platformId,coins:batch,vanity:vanityOn()},step);
       sent=results.some(function(r){return r.ok||r.unknown});
       results.forEach(function(r,i){$('results').appendChild(resultBox(r,token,tabs[i],sites[i]||(founderMain?'gmgn':''),step,where));tabs[i]=null});
       $('review').hidden=true;

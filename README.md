@@ -34,6 +34,10 @@ Status: first build. **Not yet run against a live network.** Test on devnet befo
 | `AI_DAILY_IDEAS`, `AI_DAILY_LOGOS` | site-wide daily caps, default 300 and 100 |
 | `AI_TEXT_MODEL`, `AI_IMAGE_MODEL` | OpenAI models, default `gpt-6-luna` and `gpt-image-2.5-flare` |
 
+## TECH addresses
+
+Each coin's address is a fresh keypair made in the browser. When the Launch tab opens, a few web workers (`src/vanity-worker.js`) search for one whose address starts with `TECH` (about 11 million tries, typically a few minutes on a laptop, longer on a phone). When the launch is built it uses a found address; if none is ready within 45 seconds it uses a normal address and the log says so. Users can turn it off with the "TECH address" checkbox. `npm run test:vanity` checks the worker finds genuine matches.
+
 ## Fees
 
 LaunchLab charges a protocol fee, a platform fee and a creator fee on each trade. Without `PLATFORM_ID`, launches use Raydium's own platform and TechPad earns nothing. To earn the platform fee, connect your wallet on `/admin`, press **Create platform** (once per network), set `PLATFORM_ID` to the address shown and restart. Creator fees collect in one SOL vault per creator wallet and are claimed on the Creator Fees tab.

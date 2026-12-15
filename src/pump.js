@@ -6,6 +6,7 @@ import { NATIVE_MINT, TOKEN_PROGRAM_ID } from '@solana/spl-token';
 import { PUMP_SDK, OnlinePumpSdk, getBuyTokenAmountFromSolAmount, feeSharingConfigPda, creatorVaultPda } from '@pump-fun/pump-sdk';
 import BN from 'bn.js';
 import { inspectPump } from './guard-pump.js';
+import { pickMint } from './vanity.js';
 import { signInTime, explorerTx, message, open, phase, sendAndPoll, signAndSend, wait } from './common.js';
 
 const MAX_TX_BYTES = 1232;
@@ -157,7 +158,7 @@ export async function addPumpSplit({ cluster, wallet, user, platform, mint }, st
 }
 
 // Same result shape as the LaunchLab batch.
-export async function launchPumpBatch({ cluster, wallet, user, platform, coins }, step) {
+export async function launchPumpBatch({ cluster, wallet, user, platform, coins, vanity }, step) {
   const userKey = new PublicKey(user);
   const shareholders = shareholdersFor(user, platform);
   const ctx = await phase(step, 'Network and wallet check', async (done) => {
@@ -178,7 +179,7 @@ export async function launchPumpBatch({ cluster, wallet, user, platform, coins }
   const built = [];
   for (const coin of coins) {
     await phase(step, 'Build $' + coin.symbol, async (done) => {
-      const mint = Keypair.generate(), lamports = new BN(Math.round(coin.buySol * LAMPORTS_PER_SOL));
+      const mint = await pickMint(vanity, step), lamports = new BN(Math.round(coin.buySol * LAMPORTS_PER_SOL));
       const args = Object.assign({ coin, lamports }, common);
       const parts = await buildCoin({ args, mint, table, priority: cfg.priority, blockhash: (await conn.getLatestBlockhash('confirmed')).blockhash });
       built.push({ coin, mint, txs: parts.map((p) => p.tx) });
