@@ -164,7 +164,7 @@ function loadBook(c) {
 function saveBook(c, d) { const f = bookFile(c); fs.writeFileSync(f + '.tmp', JSON.stringify(d)); fs.renameSync(f + '.tmp', f); }
 const holdFor = (d, token) => { for (const k of Object.keys(d.holds)) if (d.holds[k].token === token) return { slot: k, hold: d.holds[k] }; return null; };
 const nextId = (d) => String(Object.keys(d.launched).reduce((m, k) => Math.max(m, Number(k) || 0), 0) + 1);
-const FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#05090f"/><g fill="none" stroke="#00e5a8" stroke-width="2.6" stroke-linecap="round"><path d="M24 9v9M24 46v9M9 24h9M46 24h9"/><path d="M32 9v9M32 46v9M9 32h9M46 32h9"/><path d="M40 9v9M40 46v9M9 40h9M46 40h9"/><rect x="18" y="18" width="28" height="28" rx="5"/></g><path d="M34 24l-7 9h5l-2 7 8-10h-5z" fill="#00e5a8"/></svg>';
+const FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0c14"/><g fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round"><path d="M24 9v9M24 46v9M9 24h9M46 24h9"/><path d="M32 9v9M32 46v9M9 32h9M46 32h9"/><path d="M40 9v9M40 46v9M9 40h9M46 40h9"/><rect x="18" y="18" width="28" height="28" rx="5"/></g><path d="M34 24l-7 9h5l-2 7 8-10h-5z" fill="url(#g)"/></svg>';
 const shortAddr = (a) => a.slice(0, 4) + '…' + a.slice(-4);
 
 // BTC / SOL spot prices for the header ticker (cached 30s, tries several free sources)

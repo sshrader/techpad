@@ -1,5 +1,5 @@
 'use strict';
-// TechPad's icon (apple-touch-icon and favicon.ico): a chip with a bolt, pre-rendered into assets/.
+// TechPad's icon (apple-touch-icon and favicon.ico): a chip with a bolt (violet to cyan), pre-rendered into assets/.
 const fs = require('fs'), path = require('path');
 const cache = new Map();
 function brandPng(size) {
