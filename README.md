@@ -34,9 +34,11 @@ Status: first build. **Not yet run against a live network.** Test on devnet befo
 | `AI_DAILY_IDEAS`, `AI_DAILY_LOGOS` | site-wide daily caps, default 300 and 100 |
 | `AI_TEXT_MODEL`, `AI_IMAGE_MODEL` | OpenAI models, default `gpt-6-luna` and `gpt-image-2.5-flare` |
 
-## TECH addresses
+## ...tech addresses
 
-Each coin's address is a fresh keypair made in the browser. When the Launch tab opens, a few web workers (`src/vanity-worker.js`) search for one whose address starts with `TECH` (about 11 million tries, typically a few minutes on a laptop, longer on a phone). When the launch is built it uses a found address; if none is ready within 45 seconds it uses a normal address and the log says so. An exact `TECH` address is preferred, but the same letters in another capitalisation (`Tech`, `tECH`, about 16 times easier to find) are accepted, so a usable address is normally ready within a minute or so. Users can turn it off with the "TECH address" checkbox. `npm run test:vanity` checks the worker finds genuine matches.
+Each coin's address is a fresh keypair made in the browser. When the Launch tab opens, a few web workers (`src/vanity-worker.js`) search for one whose address **ends in `tech`**: lowercase is preferred (about 11 million tries), and any other capitalisation (`Tech`, `tECH`) is accepted too, which is about 16 times easier (roughly 700 thousand tries, usually under a minute). When the launch is built it uses what was found; if nothing is ready within 45 seconds it uses a normal address and the log says so. Users can turn it off with the checkbox. `npm run test:vanity` checks the worker finds genuine matches.
+
+The end of the address is used on purpose. A Solana address is a number written in base58, and a 44 character address (94% of them) cannot start with any letter after `J`, so a word starting with `T` or `t` would only fit the 6% that are 43 characters, about 17 times rarer than the same word at the end.
 
 ## Fees
 
