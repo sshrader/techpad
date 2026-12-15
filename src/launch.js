@@ -1,6 +1,6 @@
 // Browser side of TechPad: builds a launch (Raydium LaunchLab here, pump.fun in pump.js), checks them, has the wallet approve them together, sends them.
 // Bundled to dist/launch.js by build.mjs and exposed as window.TechPadLaunch.
-import { ComputeBudgetProgram, Connection, Keypair, PublicKey, LAMPORTS_PER_SOL } from '@solana/web3.js';
+import { ComputeBudgetProgram, Connection, Keypair, PublicKey, Transaction, LAMPORTS_PER_SOL } from '@solana/web3.js';
 import { NATIVE_MINT, TOKEN_PROGRAM_ID, createCloseAccountInstruction, getAssociatedTokenAddressSync } from '@solana/spl-token';
 import {
   Raydium, TxVersion, DEV_API_URLS, LaunchpadConfig, PlatformConfig,
@@ -141,18 +141,22 @@ const vaultBalance = async (conn, vault) => {
   return info ? Number((await conn.getTokenAccountBalance(vault)).value.uiAmountString) : 0;
 };
 
-// The upgraded program's vault is used once it exists; otherwise the address the SDK knows.
-async function liveVault(conn, pair) { return (await conn.getAccountInfo(pair.upgraded)) ? { key: pair.upgraded, upgraded: true } : { key: pair.sdk, upgraded: false }; }
+// A fee vault can live at either of two addresses (the SDK's, or the one newer program versions use), and both can exist.
+// Read both and report each one that holds money, so a fee is never missed because the other address was checked first.
+async function heldIn(conn, pair) {
+  const out = [];
+  for (const [key, upgraded] of [[pair.sdk, false], [pair.upgraded, true]]) out.push({ key, upgraded, sol: await vaultBalance(conn, key).catch(() => 0) });
+  return out;
+}
+const total = (held) => held.reduce((a, v) => a + v.sol, 0);
 
 export async function creatorFees(cluster, programId, address) {
   const { conn } = await open(cluster);
-  const v = await liveVault(conn, vaultPair.creator(new PublicKey(programId), new PublicKey(address), NATIVE_MINT));
-  return vaultBalance(conn, v.key);
+  return total(await heldIn(conn, vaultPair.creator(new PublicKey(programId), new PublicKey(address), NATIVE_MINT)));
 }
 export async function platformFees(cluster, programId, platformId) {
   const { conn } = await open(cluster);
-  const v = await liveVault(conn, vaultPair.platform(new PublicKey(programId), new PublicKey(platformId), NATIVE_MINT));
-  return vaultBalance(conn, v.key);
+  return total(await heldIn(conn, vaultPair.platform(new PublicKey(programId), new PublicKey(platformId), NATIVE_MINT)));
 }
 
 // A claim states its own compute limit and priority fee, so the wallet has less to work out before it shows the fee.
@@ -164,28 +168,39 @@ function setBudget(tx, cfg) {
 // Fees arrive as wrapped SOL. Closing that account in the same transaction turns it back into ordinary SOL.
 const unwrap = (userKey) => createCloseAccountInstruction(getAssociatedTokenAddressSync(NATIVE_MINT, userKey, false, TOKEN_PROGRAM_ID), userKey, userKey);
 
+// Builds one claim per vault that holds money (pointing the SDK's claim at the newer address when that is where the money is), in one transaction.
+async function claimFrom(conn, program, pair, build) {
+  const tx = new Transaction();
+  for (const held of await heldIn(conn, pair)) {
+    if (held.sol <= 0) continue;
+    const { transaction } = await build();
+    if (held.upgraded) swapKeys(transaction.instructions, program, [pair]);
+    tx.add(...transaction.instructions.filter((ix) => !ix.programId.equals(ComputeBudgetProgram.programId)));
+  }
+  if (!tx.instructions.length) throw new Error('There is nothing to claim yet.');
+  return tx;
+}
+
 export async function claimCreatorFees({ cluster, programId, wallet, user }, step) {
   const { cfg, conn } = await open(cluster);
   const userKey = new PublicKey(user);
   const raydium = await loadRaydium(cfg, conn, userKey);
   const program = new PublicKey(programId), pair = vaultPair.creator(program, userKey, NATIVE_MINT);
-  const { transaction } = await raydium.launchpad.claimCreatorFee({ programId: program, mintB: NATIVE_MINT, txVersion: TxVersion.LEGACY });
-  if ((await liveVault(conn, pair)).upgraded) swapKeys(transaction.instructions, program, [pair]);
-  transaction.add(unwrap(userKey));
-  setBudget(transaction, cfg);
-  return signAndSend(step, conn, cfg, wallet, userKey, transaction, 'claim');
+  const tx = await claimFrom(conn, program, pair, () => raydium.launchpad.claimCreatorFee({ programId: program, mintB: NATIVE_MINT, txVersion: TxVersion.LEGACY }));
+  tx.add(unwrap(userKey));
+  setBudget(tx, cfg);
+  return signAndSend(step, conn, cfg, wallet, userKey, tx, 'claim');
 }
 
 export async function claimPlatformFees({ cluster, programId, platformId, wallet, user }, step) {
   const { cfg, conn } = await open(cluster);
   const userKey = new PublicKey(user);
   const raydium = await loadRaydium(cfg, conn, userKey);
-  const program = new PublicKey(programId), pair = vaultPair.platform(program, new PublicKey(platformId), NATIVE_MINT);
-  const { transaction } = await raydium.launchpad.claimVaultPlatformFee({ programId: program, platformId: new PublicKey(platformId), mintB: NATIVE_MINT, txVersion: TxVersion.LEGACY });
-  if ((await liveVault(conn, pair)).upgraded) swapKeys(transaction.instructions, program, [pair]);
-  transaction.add(unwrap(userKey));
-  setBudget(transaction, cfg);
-  return signAndSend(step, conn, cfg, wallet, userKey, transaction, 'platform fee claim');
+  const program = new PublicKey(programId), platformKey = new PublicKey(platformId), pair = vaultPair.platform(program, platformKey, NATIVE_MINT);
+  const tx = await claimFrom(conn, program, pair, () => raydium.launchpad.claimVaultPlatformFee({ programId: program, platformId: platformKey, mintB: NATIVE_MINT, txVersion: TxVersion.LEGACY }));
+  tx.add(unwrap(userKey));
+  setBudget(tx, cfg);
+  return signAndSend(step, conn, cfg, wallet, userKey, tx, 'platform fee claim');
 }
 
 // ---------- the owner's one-time platform setup ----------
