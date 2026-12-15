@@ -36,7 +36,7 @@ Status: first build. **Not yet run against a live network.** Test on devnet befo
 
 ## TECH addresses
 
-Each coin's address is a fresh keypair made in the browser. When the Launch tab opens, a few web workers (`src/vanity-worker.js`) search for one whose address starts with `TECH` (about 11 million tries, typically a few minutes on a laptop, longer on a phone). When the launch is built it uses a found address; if none is ready within 45 seconds it uses a normal address and the log says so. Users can turn it off with the "TECH address" checkbox. `npm run test:vanity` checks the worker finds genuine matches.
+Each coin's address is a fresh keypair made in the browser. When the Launch tab opens, a few web workers (`src/vanity-worker.js`) search for one whose address starts with `TECH` (about 11 million tries, typically a few minutes on a laptop, longer on a phone). When the launch is built it uses a found address; if none is ready within 45 seconds it uses a normal address and the log says so. An exact `TECH` address is preferred, but the same letters in another capitalisation (`Tech`, `tECH`, about 16 times easier to find) are accepted, so a usable address is normally ready within a minute or so. Users can turn it off with the "TECH address" checkbox. `npm run test:vanity` checks the worker finds genuine matches.
 
 ## Fees
 

@@ -18,7 +18,7 @@
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tab]');if(a){e.preventDefault();showTab(a.dataset.tab);try{history.replaceState(null,'','#'+a.dataset.tab)}catch(x){}window.scrollTo(0,0)}});
   /* TECH address: grinds in background workers while you fill in the form (see src/vanity.js) */
   function vanityOn(){var b=$('vanity');return !!(b&&b.checked)}
-  function vanityTick(){var L=window.TechPadLaunch,el=$('vstat');if(!L||!L.vanityStatus||!el)return;var s=L.vanityStatus();el.textContent=!vanityOn()?'':s.ready?'ready':s.running?'searching\u2026':''}
+  function vanityTick(){var L=window.TechPadLaunch,el=$('vstat');if(!L||!L.vanityStatus||!el)return;var s=L.vanityStatus();el.textContent=!vanityOn()?'':s.ready?'ready':s.running?'searching\u2026 '+Math.floor(s.seconds/60)+':'+('0'+Math.floor(s.seconds%60)).slice(-2):''}
   function vanityGo(){var L=window.TechPadLaunch;if(!L||!L.startVanity)return;if(vanityOn())L.startVanity();else L.stopVanity();vanityTick()}
   if($('vanity')){try{if(localStorage.getItem('techpad-vanity')==='off')$('vanity').checked=false}catch(e){}
     $('vanity').addEventListener('change',function(){try{localStorage.setItem('techpad-vanity',vanityOn()?'on':'off')}catch(e){}vanityGo()});setInterval(vanityTick,1000)}
@@ -69,6 +69,8 @@
     }
   })();
 
+  /* keys 1-4 jump between the sidebar pages */
+  document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;var i='1234'.indexOf(e.key);if(i<0)return;showTab(TABS[i]);try{history.replaceState(null,'','#'+TABS[i])}catch(x){}window.scrollTo(0,0)});
   /* cursor spotlight on tiles */
   document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.how li,.facts li');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
   showTab((location.hash||'').slice(1));

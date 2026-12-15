@@ -410,3 +410,32 @@ input[type=checkbox]{accent-color:var(--accent)}
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:30px}.term{transform:none}.hero{padding-top:28px}.term-body{min-height:240px}}
 @media(prefers-reduced-motion:reduce){.term{transform:none}}
 .hero{display:block}
+
+
+/* ---------- Sidebar as a terminal ---------- */
+.side{font-family:var(--mono);background:linear-gradient(180deg,rgba(8,9,15,.96),rgba(6,7,11,.96));padding:0 0 14px;gap:0}
+.side .brand{padding:16px 16px 6px;font:600 17px var(--head)}
+.tbar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--edge);background:rgba(255,255,255,.025)}
+.tbar i{width:10px;height:10px;border-radius:50%;background:#ff5f6d}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:8px;font-size:11.5px;color:var(--dim)}
+.sprompt{padding:10px 16px 6px;font-size:12px;color:#7d86a0;white-space:nowrap;overflow:hidden}
+.sprompt .u{color:#34d399}.sprompt .at,.sprompt .c{color:#5b6280}.sprompt .h{color:#67e8f9}.sprompt .d{color:#8b7bff}
+.sprompt.tip{margin-top:auto;padding-bottom:10px;color:#5b6280}
+.side .nav{padding:2px 8px;gap:1px}
+.side .nav a{position:relative;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;border:0;font:500 14px var(--mono);color:#8d95aa;letter-spacing:0}
+.side .nav a .pf{font-style:normal;width:12px;color:transparent;font-size:12px;transition:color .15s,transform .15s}
+.side .nav a kbd{margin-left:auto;font:500 11px var(--mono);color:#4f566e;border:1px solid #2a2f44;border-radius:4px;padding:0 5px;line-height:17px;background:rgba(255,255,255,.02)}
+.side .nav a:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+.side .nav a:hover .pf{color:#5b6280;transform:translateX(2px)}
+.side .nav a.on{color:#fff;background:linear-gradient(90deg,rgba(124,92,255,.22),rgba(124,92,255,.04));box-shadow:inset 2px 0 0 #8b7bff}
+.side .nav a.on .pf{color:#67e8f9}
+.side .nav a.on span:after{content:'';display:inline-block;width:8px;height:15px;margin-left:5px;vertical-align:-2px;background:#67e8f9;animation:blink 1s steps(2) infinite}
+.side .nav a.on kbd{color:#a5b4fc;border-color:rgba(155,131,255,.5)}
+.sidefoot{padding:0 12px;gap:8px}
+.sidefoot .linkbtn{font:500 13px var(--mono);text-align:left;border-radius:6px;padding:10px 12px;color:#cfd6f0;border:1px solid var(--edge);background:rgba(255,255,255,.03)}
+.sidefoot .linkbtn:before{content:'$ ';color:#34d399}
+.sidefoot .linkbtn.on:before{content:'\25CF ';color:#34d399}
+.sidefoot .linkbtn:hover{background:rgba(124,92,255,.16);border-color:rgba(155,131,255,.6);color:#fff;box-shadow:none}
+.side .net{text-align:left;font:500 12px var(--mono);color:#7d86a0;padding:0 2px}
+.side .net b{color:#67e8f9;font-size:12px}.side .net b.main{color:var(--warn)}
+@media(max-width:820px){.tbar,.sprompt,.side .nav a kbd{display:none}.side .brand{padding:0}.side{padding:12px}.side .nav a{padding:8px 10px}.side .nav a .pf{display:none}.side .nav a.on span:after{display:none}.sidefoot{padding:0}}

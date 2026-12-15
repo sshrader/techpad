@@ -27,14 +27,17 @@
 </head>
 <body class="app">
 <aside class="side">
+  <div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>techpad &mdash; zsh</span></div>
   <a href="/" class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0c14"/><g fill="none" stroke="url(#tg)" stroke-width="2.6" stroke-linecap="round"><path d="M24 9v9M24 46v9M9 24h9M46 24h9"/><path d="M32 9v9M32 46v9M9 32h9M46 32h9"/><path d="M40 9v9M40 46v9M9 40h9M46 40h9"/><rect x="18" y="18" width="28" height="28" rx="5"/></g><path d="M34 24l-7 9h5l-2 7 8-10h-5z" fill="url(#tg)"/></svg><span>TechPad</span></a>
+  <div class="sprompt" aria-hidden="true"><span class="u">you</span><span class="at">@</span><span class="h">techpad</span><span class="c">:</span><span class="d">~</span><span class="c">$</span> ls routes/</div>
   <nav class="nav" aria-label="Main">
-    <a href="#explore" data-tab="explore" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></a>
-    <a href="#create" data-tab="create"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg><span>Launch</span></a>
-    <a href="#fees" data-tab="fees"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Claim fees</span></a>
-    <a href="#guide" data-tab="guide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><span>Docs</span></a>
+    <a href="#explore" data-tab="explore" class="on"><em class="pf">&#10095;</em><span>explore</span><kbd>1</kbd></a>
+    <a href="#create" data-tab="create"><em class="pf">&#10095;</em><span>launch</span><kbd>2</kbd></a>
+    <a href="#fees" data-tab="fees"><em class="pf">&#10095;</em><span>claim-fees</span><kbd>3</kbd></a>
+    <a href="#guide" data-tab="guide"><em class="pf">&#10095;</em><span>docs</span><kbd>4</kbd></a>
   </nav>
-  <div class="sidefoot"><button class="linkbtn" id="wbtn" type="button"><span id="wlabel">Connect Wallet</span></button><span class="net">Network <b id="net">Solana Devnet</b></span></div>
+  <div class="sprompt tip" aria-hidden="true"><span class="c">#</span> press 1-4 to jump</div>
+  <div class="sidefoot"><button class="linkbtn" id="wbtn" type="button"><span id="wlabel">connect --wallet</span></button><span class="net">net: <b id="net">Solana Devnet</b></span></div>
 </aside>
 <main class="main">
   <!-- Explore -->
