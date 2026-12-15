@@ -114,7 +114,7 @@
   /* ---------- 1 to 3 coin forms ---------- */
   function maxBatch(){return (st&&st.maxBatch)||3}
   function q(c,s){return c.box.querySelector(s)}
-  var venue='pump';
+  var venue='pump';try{if(localStorage.getItem('techpad-venue')==='launchlab')venue='launchlab'}catch(e){}
   var NAMES={launchlab:'Raydium LaunchLab',pump:'pump.fun'};
   function share(){return st&&st.pump?(st.pump.bps/100)+'%':''}
   function feeText(v){
@@ -122,9 +122,12 @@
     return 'Trading fees follow the TechPad platform settings on Raydium. Your creator fees collect in one vault for your wallet.';
   }
   function drawVenue(){
-    var off=!!st&&!st.pump;
-    $('vfee').textContent=off?'pump.fun launches are not set up on this site yet. The site owner needs to set PLATFORM_WALLET.':feeText('pump');
+    var off=!!st&&!st.pump;if(off&&venue==='pump')venue='launchlab';
+    ['launchlab','pump'].forEach(function(v){var b=$('v-'+v);b.className='venue'+(venue===v?' on':'');b.setAttribute('aria-pressed',venue===v?'true':'false');b.disabled=running||(v==='pump'&&off)});
+    $('vpumpnote').textContent=off?'Not set up on this site yet':'Bonding curve on pump.fun';
+    $('vfee').textContent=feeText(venue);
   }
+  ['launchlab','pump'].forEach(function(v){$('v-'+v).addEventListener('click',function(){if(running)return;venue=v;try{localStorage.setItem('techpad-venue',v)}catch(e){}$('review').hidden=true;drawVenue()})});
   var cards=null,search=0; // AI suggestion cards on screen
   function symbolOf(c){return q(c,'.tk').value.trim().toUpperCase().replace(/^\$/,'')}
   function buyOf(c){var v=q(c,'.buy').value.trim().replace(',','.')||'0';return /^\./.test(v)?'0'+v:v}
@@ -297,7 +300,7 @@
     drawGrid();drawTicker();
   }
   $('search').addEventListener('input',drawGrid);
-  if($('filters'))$('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.dataset.f;[].slice.call(this.children).forEach(function(x){x.className='f'+(x===b?' on':'')});drawGrid()});
+  $('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.dataset.f;[].slice.call(this.children).forEach(function(x){x.className='f'+(x===b?' on':'')});drawGrid()});
   function refresh(){
     return fetch('/api/state').then(function(r){return r.json()}).then(function(j){
       st=j;window.TECHPAD_DEVNET_PROXY=!!j.devnetProxy;var main=j.cluster==='mainnet';
@@ -334,7 +337,6 @@
     return '';
   }
   $('rev').addEventListener('click',function(){
-    if(st&&!st.pump){say('pump.fun launches are not set up on this site yet.','err');return}
     var e=check();if(e){say(e,'err');return}
     say('');var L=$('rvlist');L.textContent='';var total=0;
     coins.forEach(function(c){
@@ -388,7 +390,7 @@
       var wallet=function(){return{cluster:st.cluster,programId:st.program,wallet:phantom(),user:pubkey}};
       try{
         var n=await L.creatorFees(st.cluster,st.program,pubkey);
-        if(n>0)feeRow('Raydium LaunchLab creator vault: '+n.toFixed(6)+' SOL','Claim',true,function(s){return L.claimCreatorFees(wallet(),s)});
+        feeRow('Raydium LaunchLab creator vault: '+n.toFixed(6)+' SOL','Claim',n>0,function(s){return L.claimCreatorFees(wallet(),s)});
       }catch(e){console.error(e);failed++}
       try{
         var p=await L.pumpCreatorFees(st.cluster,pubkey);

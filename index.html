@@ -6,18 +6,18 @@
 <link rel="icon" href="/favicon.svg?v=sp2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>TechPad: Launch coins at the speed of silicon</title>
-<meta name="description" content="Launch your coin on pump.fun, from your own wallet.">
+<meta name="description" content="Launch your coin on Raydium LaunchLab or pump.fun, from your own wallet.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TechPad">
 <meta property="og:title" content="TechPad: launch your coin">
-<meta property="og:description" content="Launch your coin on pump.fun, from your own wallet.">
+<meta property="og:description" content="Launch your coin on Raydium LaunchLab or pump.fun, from your own wallet.">
 <meta property="og:url" content="/">
 <meta property="og:image" content="/share-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TechPad: launch your coin">
-<meta name="twitter:description" content="Launch your coin on pump.fun, from your own wallet.">
+<meta name="twitter:description" content="Launch your coin on Raydium LaunchLab or pump.fun, from your own wallet.">
 <meta name="twitter:image" content="/share-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
 <body class="app">
 <aside class="side">
   <div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>techpad &mdash; zsh</span></div>
-  <a href="/" class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0c14"/><g fill="none" stroke="url(#tg)" stroke-width="2.6" stroke-linecap="round"><path d="M24 9v9M24 46v9M9 24h9M46 24h9"/><path d="M32 9v9M32 46v9M9 32h9M46 32h9"/><path d="M40 9v9M40 46v9M9 40h9M46 40h9"/><rect x="18" y="18" width="28" height="28" rx="5"/></g><path d="M34 24l-7 9h5l-2 7 8-10h-5z" fill="url(#tg)"/></svg><span>TechPad</span></a>
+  <a href="/" class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#tg)"/><g fill="none" stroke="#fff"><path d="M19.9 21H44.1M32 21V44.1" stroke-width="6.4"/><g stroke-width="4.1"><circle cx="14.5" cy="21" r="4.85"/><circle cx="49.5" cy="21" r="4.85"/><circle cx="32" cy="49.5" r="4.85"/></g></g></svg><span>TechPad</span></a>
   <div class="sprompt" aria-hidden="true"><span class="u">you</span><span class="at">@</span><span class="h">techpad</span><span class="c">:</span><span class="d">~</span><span class="c">$</span> ls routes/</div>
   <nav class="nav" aria-label="Main">
     <a href="#explore" data-tab="explore" class="on"><em class="pf">&#10095;</em><span>explore</span><kbd>1</kbd></a>
@@ -62,7 +62,7 @@
     <div class="ca" id="cabar" hidden><span><b>CA:</b> <code id="catext"></code></span><button class="btn" id="cacopy" type="button">Copy CA</button></div>
     <div class="ticker" id="ticker" hidden><div class="trk" id="trk"></div></div>
     <ol class="how">
-      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><em class="n">01</em><b>Pick</b><span>Launch on the pump.fun curve.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><em class="n">01</em><b>Pick</b><span>Choose where your coin launches.</span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><em class="n">02</em><b>Fill</b><span>Add a name, ticker and image for your coin.</span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><em class="n">03</em><b>Approve</b><span>Your wallet signs the launch.</span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span><em class="n">04</em><b>Claim</b><span>Collect your creator fees from trades.</span></li>
@@ -116,6 +116,9 @@
     </section>
 
     <div class="finder">
+      <div class="filters" id="filters" role="group" aria-label="Launchpad">
+        <button type="button" class="f on" data-f="">All</button><button type="button" class="f" data-f="launchlab">Raydium LaunchLab</button><button type="button" class="f" data-f="pump">pump.fun</button>
+      </div>
       <input type="text" id="search" placeholder="Search name or ticker" aria-label="Search name or ticker" maxlength="32">
     </div>
     <div class="grid" id="grid"></div>
@@ -127,12 +130,16 @@
   <section id="tab-create" hidden>
     <div class="hero-batch">
       <h1>Launch your coin</h1>
-      <p>One coin, on pump.fun, from your own wallet.</p>
+      <p>One coin, on the launchpad you choose, from your own wallet.</p>
       <div class="rail" id="rail"></div>
     </div>
     <div class="step">
-      <h3 id="vhead">Launching on pump.fun</h3>
+      <h3 id="vhead">Launch on</h3>
       <div class="in">
+        <div class="venues" role="group" aria-labelledby="vhead">
+          <button type="button" class="venue on" id="v-launchlab" aria-pressed="true"><b>Raydium LaunchLab</b><span>Bonding curve, then a Raydium pool</span></button>
+          <button type="button" class="venue" id="v-pump" aria-pressed="false"><b>pump.fun</b><span id="vpumpnote">Bonding curve on pump.fun</span></button>
+        </div>
         <p class="note" id="vfee"></p>
       </div>
     </div>
@@ -209,7 +216,7 @@
 
   <!-- Creator fees -->
   <section id="tab-fees" hidden>
-    <div class="sect"><h2>Creator Fees</h2><p>Connect the wallet you launched from. Each pump.fun coin with a fee split collects its own, and <b>Pay out</b> sends you and TechPad your parts.</p></div>
+    <div class="sect"><h2>Creator Fees</h2><p>Connect the wallet you launched from. Raydium LaunchLab fees collect in one vault for all your coins there. Each pump.fun coin with a fee split collects its own, and <b>Pay out</b> sends you and TechPad your parts.</p></div>
     <div class="row" style="margin-top:0"><button class="btn go" id="feechk" type="button">Check My Fees</button></div>
     <div class="log" id="feelog"></div>
     <div id="feelist"></div>
@@ -220,13 +227,13 @@
     <div class="sect"><h2>Launch Guide</h2>
       <ol>
         <li>Press <b>Connect Wallet</b> and approve Phantom.</li>
-        <li>Launches go to <b>pump.fun</b>. </li>
+        <li>Choose where to launch: <b>Raydium LaunchLab</b> or <b>pump.fun</b>. </li>
         <li>Fill in your coin's name, ticker and image.</li>
         <li>Press <b>Review Launch</b>, check the details, then <b>Launch</b>.</li>
         <li>Sign the free sign-in message, then approve the launch transactions.</li>
       </ol>
       <p><b>Does TechPad hold my SOL?</b> No. You sign every transaction in your own wallet and pay its fees.</p>
-      <p><b>Where do the coins trade?</b> On the bonding curve of the launchpad you chose. A coin that fills its curve moves to PumpSwap.</p>
+      <p><b>Where do the coins trade?</b> On the bonding curve of the launchpad you chose. A coin that fills its curve moves to a Raydium CPMM pool (LaunchLab) or to PumpSwap (pump.fun).</p>
       <p><b>What does TechPad take on pump.fun?</b> A share of the coin's creator fees, shown before you launch. It is a split written on-chain inside your launch.</p>
       <p><b>Can I launch more than one coin?</b> One at a time. Launch another when this one is done.</p>
       <p><b>Can I try it first?</b> Yes. TechPad starts on devnet, which uses free test money.</p>
