@@ -22,6 +22,53 @@
   function vanityGo(){var L=window.TechPadLaunch;if(!L||!L.startVanity)return;if(vanityOn())L.startVanity();else L.stopVanity();vanityTick()}
   if($('vanity')){try{if(localStorage.getItem('techpad-vanity')==='off')$('vanity').checked=false}catch(e){}
     $('vanity').addEventListener('change',function(){try{localStorage.setItem('techpad-vanity',vanityOn()?'on':'off')}catch(e){}vanityGo()});setInterval(vanityTick,1000)}
+
+  /* hero: drifting network behind the headline, and a typing launch terminal */
+  (function(){
+    var cv=$('heronet'),still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(cv&&cv.getContext){
+      var cx=cv.getContext('2d'),W=0,H=0,dpr=1,nodes=[],mouse={x:-999,y:-999},visible=true,raf=0;
+      function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+        var n=Math.max(28,Math.min(90,Math.round(W*H/13000)));nodes=[];for(var i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.7,c:Math.random()<.3?'103,232,249':'155,131,255'})}
+      function frame(){
+        cx.clearRect(0,0,W,H);var L=125,i,j,a,b,dx,dy,d;
+        for(i=0;i<nodes.length;i++){a=nodes[i];if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<-10)a.x=W+10;else if(a.x>W+10)a.x=-10;if(a.y<-10)a.y=H+10;else if(a.y>H+10)a.y=-10}
+          for(j=i+1;j<nodes.length;j++){b=nodes[j];dx=a.x-b.x;dy=a.y-b.y;d=dx*dx+dy*dy;if(d<L*L){cx.strokeStyle='rgba(155,131,255,'+(.34*(1-Math.sqrt(d)/L)).toFixed(3)+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+          dx=a.x-mouse.x;dy=a.y-mouse.y;d=dx*dx+dy*dy;if(d<170*170){cx.strokeStyle='rgba(103,232,249,'+(.55*(1-Math.sqrt(d)/170)).toFixed(3)+')';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mouse.x,mouse.y);cx.stroke();if(!still){a.x+=dx*.0016;a.y+=dy*.0016}}
+          cx.fillStyle='rgba('+a.c+',.95)';cx.beginPath();cx.arc(a.x,a.y,a.r,0,6.283);cx.fill()}
+        if(!still&&visible)raf=requestAnimationFrame(frame)}
+      function run(){cancelAnimationFrame(raf);frame()}
+      size();run();
+      window.addEventListener('resize',function(){size();if(still)frame()});
+      cv.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+      cv.parentNode.addEventListener('pointerleave',function(){mouse.x=mouse.y=-999});
+      if(window.IntersectionObserver)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!visible){visible=true;if(!still)run()}else visible=v}).observe(cv.parentNode);
+      document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible&&!still)run()});
+    }
+    var tb=$('termbody');
+    if(tb){
+      var SCRIPT=[['<span class="p">$</span> techpad launch --pump',0],
+        ['',0],
+        ['<span class="ok">✓</span> Compile  <span class="dim">name, ticker, image</span>',1],
+        ['<span class="ok">✓</span> Deploy   <span class="dim">metadata + </span><span class="hl">TECH…</span><span class="dim"> address</span>',1],
+        ['<span class="ok">✓</span> Verify   <span class="dim">dry run passed</span>',1],
+        ['<span class="ok">✓</span> Launch   <span class="dim">1 wallet approval</span>',1],
+        ['',0],
+        ['<span class="hl">$BYTE</span> is live on the curve <span class="dim">(sample)</span>',0]];
+      function plain(s){return s.replace(/<[^>]+>/g,'')}
+      function type(){var out='',li=0;
+        (function next(){
+          if(li>=SCRIPT.length){setTimeout(function(){tb.innerHTML='';type()},4200);return}
+          var line=SCRIPT[li][0],fast=SCRIPT[li][1];
+          if(still||fast){out+=line+'\n';tb.innerHTML=out+'<span class="cur"></span>';li++;setTimeout(next,still?0:380);return}
+          var n=0,txt=plain(line);
+          (function ch(){n++;tb.innerHTML=out+(li===0?'<span class="p">$</span>'+txt.slice(1,n):txt.slice(0,n))+'<span class="cur"></span>';
+            if(n<txt.length)setTimeout(ch,li===0?55:30);else{out+=line+'\n';li++;setTimeout(next,320)}})();
+        })()}
+      type();
+    }
+  })();
+
   /* cursor spotlight on tiles */
   document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.how li,.facts li');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
   showTab((location.hash||'').slice(1));
