@@ -72,6 +72,49 @@
       <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Checked before you sign</b><span>Every launch is verified and dry run.</span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/></svg></span><b>Read from the chain</b><span>Coin pages show public on-chain numbers.</span></li>
     </ul>
+    <section class="sim" id="sim" aria-label="Buyback simulation">
+      <div class="sim-head">
+        <div>
+          <span class="badge"><i></i>SIMULATION &middot; fake numbers</span>
+          <h2>Buyback engine</h2>
+          <p>A preview of how a creator-fee buyback and burn could work on a bonding curve. Nothing here is real: no wallet, no transactions, and no promise about price.</p>
+        </div>
+        <div class="sim-ctl">
+          <button class="btn go" id="simgo" type="button">Pause</button>
+          <div class="filters" id="simspeed" role="group" aria-label="Speed"><button type="button" class="f on" data-s="1">1x</button><button type="button" class="f" data-s="4">4x</button><button type="button" class="f" data-s="12">12x</button></div>
+          <button class="btn" id="simreset" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="sim-grid">
+        <div class="term sim-term">
+          <div class="term-bar"><i></i><i></i><i></i><span>buyback.sim &mdash; simulated</span></div>
+          <div class="sim-count"><div><small>next buyback in</small><b id="simtime">00:20</b></div><div class="sim-bar"><i id="simbar"></i></div></div>
+          <pre class="term-body sim-log" id="simlog" aria-live="off"></pre>
+        </div>
+        <div class="sim-side">
+          <div class="sim-stats">
+            <div><small>burned</small><b id="simburn">0</b><em id="simburnp">0.00% of supply</em></div>
+            <div><small>spent on buybacks</small><b id="simspent">0.000 SOL</b><em id="simcycles">0 cycles</em></div>
+            <div><small>price</small><b id="simprice">0</b><em id="simdelta">start</em></div>
+            <div><small>circulating supply</small><b id="simsupply">1,000,000,000</b><em>$BYTE (sample)</em></div>
+          </div>
+          <svg class="sim-spark" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><polyline id="simline" fill="none" stroke="url(#sg)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points=""/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="mods-wrap" id="mods">
+      <div class="mods-head"><h2>Launch modules</h2><p>Optional building blocks creators will be able to switch on when they launch. Only the buyback preview exists today; the rest are planned.</p></div>
+      <ul class="facts mods">
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0114-5l2-2v6h-6l2.2-2.2A5.5 5.5 0 006.5 12M20 12a8 8 0 01-14 5l-2 2v-6h6l-2.2 2.2A5.5 5.5 0 0017.5 12"/></svg></span><span class="chip pv">Preview</span><b>Buyback &amp; burn</b><span>Use creator fees to buy the coin back on a timer and burn it. Try the simulation above.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 4.5 5 8.5a5 5 0 01-10 0C7 9 8.5 8 9 6c1 1 1.5 1.5 3-3z"/></svg></span><span class="chip ">Planned</span><b>Scheduled burns</b><span>Burn a set amount of tokens on a schedule or at holder milestones.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l18-8-7 18-3-7z"/></svg></span><span class="chip ">Planned</span><b>Airdrops</b><span>Send tokens to a list of wallets, or to current holders, in a few steps.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><span class="chip ">Planned</span><b>Creator lock</b><span>Lock the creator&rsquo;s tokens for a set time so holders can see they can&rsquo;t be sold early.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M15 19c.3-2 1.8-3.5 4-3.7"/></svg></span><span class="chip ">Planned</span><b>Holder rewards</b><span>Share a slice of creator fees with the biggest holders.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="chip ">Planned</span><b>Milestone alerts</b><span>Post to Discord or Telegram when a coin hits a price or holder milestone.</span></li>
+      </ul>
+    </section>
+
     <div class="finder">
       <input type="text" id="search" placeholder="Search name or ticker" aria-label="Search name or ticker" maxlength="32">
     </div>
@@ -91,6 +134,20 @@
       <h3 id="vhead">Launching on pump.fun</h3>
       <div class="in">
         <p class="note" id="vfee"></p>
+      </div>
+    </div>
+    <div class="step">
+      <h3>Launch modules <span class="tag">coming soon</span></h3>
+      <div class="in">
+        <p class="note">Extra features you will be able to switch on for your coin. They are not available yet, so nothing here is selected or sent with your launch.</p>
+        <div class="modpick" aria-disabled="true">
+          <label><input type="checkbox" disabled> Buyback &amp; burn <em>soon</em></label>
+          <label><input type="checkbox" disabled> Scheduled burns <em>soon</em></label>
+          <label><input type="checkbox" disabled> Airdrop <em>soon</em></label>
+          <label><input type="checkbox" disabled> Creator lock <em>soon</em></label>
+          <label><input type="checkbox" disabled> Holder rewards <em>soon</em></label>
+          <label><input type="checkbox" disabled> Milestone alerts <em>soon</em></label>
+        </div>
       </div>
     </div>
     <div class="step" id="aibox" hidden>

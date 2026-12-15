@@ -63,6 +63,50 @@
 
   /* keys 1-4 jump between the sidebar pages */
   document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;var i='1234'.indexOf(e.key);if(i<0)return;showTab(TABS[i]);try{history.replaceState(null,'','#'+TABS[i])}catch(x){}window.scrollTo(0,0)});
+
+  /* buyback simulation: made-up numbers on a model bonding curve, nothing is sent anywhere */
+  (function(){
+    var root=$('sim');if(!root)return;
+    var CYCLE=20,SUPPLY=1e9,speed=1,running=true,rem=CYCLE,S,hist,busy=0;
+    var fmt=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})};
+    function fresh(){S={sol:30,tok:1073000000,burned:0,spent:0,cycles:0};S.k=S.sol*S.tok;S.start=S.sol/S.tok;hist=[S.sol/S.tok]}
+    var price=function(){return S.sol/S.tok*1e9}; // lamports per token
+    function ts(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)}
+    var lines=[];
+    function log(html){lines.push(html);if(lines.length>13)lines.shift();$('simlog').innerHTML=lines.join('\n')+'<span class="cur"></span>'}
+    function draw(){
+      var m=Math.max(0,Math.ceil(rem));$('simtime').textContent=('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);
+      $('simbar').style.width=(100*(1-rem/CYCLE)).toFixed(1)+'%';
+      $('simburn').textContent=fmt(S.burned);$('simburnp').textContent=fmt(100*S.burned/SUPPLY,2)+'% of supply';
+      $('simspent').textContent=fmt(S.spent,3)+' SOL';$('simcycles').textContent=S.cycles+(S.cycles===1?' cycle':' cycles');
+      $('simprice').textContent=fmt(price(),2)+' lamports';
+      var ch=100*(S.sol/S.tok/S.start-1),dl=$('simdelta');dl.textContent=(ch>=0?'+':'')+fmt(ch,1)+'% since start';dl.className=ch>0.05?'up':ch<-0.05?'down':'';
+      $('simsupply').textContent=fmt(SUPPLY-S.burned);
+      var lo=Math.min.apply(null,hist),hi=Math.max.apply(null,hist),sp=hi-lo||1,n=hist.length;
+      $('simline').setAttribute('points',hist.map(function(v,i){return (n<2?0:(i/(n-1))*200).toFixed(1)+','+(50-((v-lo)/sp)*44).toFixed(1)}).join(' '));
+    }
+    function cycle(){
+      busy=1;S.cycles++;
+      var vol=(15+Math.random()*45),fees=vol*0.01,net=(Math.random()-0.5)*vol*0.4,p0=S.sol/S.tok;
+      if(net>0){S.tok=S.k/(S.sol+net);S.sol+=net}else{S.sol=Math.max(8,S.sol+net);S.tok=S.k/S.sol}
+      var p1=S.sol/S.tok,out=S.tok-S.k/(S.sol+fees);S.sol+=fees;S.tok-=out;
+      var p2=S.sol/S.tok,t=ts();
+      var step=Math.max(60,330/speed),q=[
+        '<span class="t">['+t+']</span> <span class="k">cycle #'+S.cycles+'</span> <span class="n">organic volume '+fmt(vol,1)+' SOL</span>',
+        '<span class="t">['+t+']</span> <span class="k">claim </span> <span class="n">creator fees '+fmt(fees,3)+' SOL</span>',
+        '<span class="t">['+t+']</span> <span class="k">swap  </span> <span class="n">'+fmt(fees,3)+' SOL → '+fmt(out)+' $BYTE</span> <span class="t">(impact +'+fmt(100*(p2/p1-1),2)+'%)</span>',
+        '<span class="t">['+t+']</span> <span class="fire">burn  </span> <span class="n">'+fmt(out)+' $BYTE</span> <span class="ok">✓</span> <span class="t">supply -'+fmt(100*out/SUPPLY,2)+'%</span>'];
+      S.burned+=out;S.spent+=fees;hist.push(S.sol/S.tok);if(hist.length>48)hist.shift();
+      q.forEach(function(l,i){setTimeout(function(){log(l);if(i===q.length-1){busy=0;draw()}},i*step)});
+    }
+    function tick(){if(!running||busy)return;rem-=0.1*speed;if(rem<=0){rem=CYCLE;cycle()}draw()}
+    function reset(){fresh();rem=CYCLE;lines=[];$('simlog').innerHTML='<span class="t">$</span> <span class="k">buyback.sim</span> <span class="t">--simulate  # all numbers are made up</span>\n<span class="cur"></span>';draw()}
+    fresh();reset();setInterval(tick,100);
+    $('simgo').addEventListener('click',function(){running=!running;this.textContent=running?'Pause':'Resume'});
+    $('simreset').addEventListener('click',reset);
+    $('simspeed').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;[].slice.call(this.children).forEach(function(x){x.className='f'+(x===b?' on':'')})});
+  })();
+
   /* cursor spotlight on tiles */
   document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.how li,.facts li');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
   showTab((location.hash||'').slice(1));
